@@ -1,0 +1,23 @@
+{
+  "lrm.scanCSharp": true,
+  "lrm.scanRazor": true,
+  "lrm.scanXaml": true,
+  "lrm.translationProvider": "mymemory",
+  "lrm.resourceClasses": [
+    "Resources",
+    "Strings",
+    "Labels",
+    "Messages",
+    "Locale"
+  ],
+  "lrm.localizationMethods": [
+    "GetString",
+    "GetLocalizedString",
+    "Translate",
+    "L",
+    "T"
+  ],
+  "lrm.enablePlaceholderValidation": true,
+  "lrm.resourcePath": "/home/seedback/GitHub/Avalonia Test/Avalonia Test/Lang",
+  "resx.defaultResx": "Avalonia Test/Lang/Resources.resx"
+}

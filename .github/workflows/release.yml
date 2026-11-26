@@ -1,0 +1,89 @@
+name: Build Release
+
+on:
+  release:
+    types: [published]
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PROJECT_PATH: "BookDB.csproj"
+  APP_NAME: BookDB
+  DOTNET_VERSION: "11.0.x"
+
+jobs:
+  build:
+    name: Build ${{ matrix.runtime }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            runtime: linux-x64
+
+          - os: windows-latest
+            runtime: win-x64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      
+      - name: List project files
+        shell: bash
+        run: git ls-files '*.csproj'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          dotnet-quality: preview
+
+      - name: Publish application
+        run: >
+          dotnet publish "${{ env.PROJECT_PATH }}"
+          --configuration Release
+          --runtime ${{ matrix.runtime }}
+          --self-contained true
+          -p:PublishSingleFile=false
+          -p:PublishTrimmed=false
+          --output publish
+
+      - name: Package Linux build
+        if: matrix.runtime == 'linux-x64'
+        run: |
+          tar -czf "${{ env.APP_NAME }}-linux-x64.tar.gz" \
+            -C publish .
+
+      - name: Package Windows build
+        if: matrix.runtime == 'win-x64'
+        shell: pwsh
+        run: |
+          Compress-Archive `
+            -Path publish/* `
+            -DestinationPath "${{ env.APP_NAME }}-win-x64.zip"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.APP_NAME }}-${{ matrix.runtime }}
+          path: |
+            *.zip
+            *.tar.gz
+          if-no-files-found: error
+
+      - name: Upload to GitHub release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" *.zip \
+            --clobber 2>/dev/null || \
+          gh release upload "$TAG" *.tar.gz \
+            --clobber

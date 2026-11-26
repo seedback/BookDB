@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BookDB.ViewModels.Components"
+             x:Class="BookDB.Views.Components.PagerControl"
+             x:DataType="vm:PagerControlViewModel">
+  <StackPanel Orientation="Horizontal"
+              Margin="2"
+              Spacing="2">
+    <Button Command="{Binding PreviousPageCommand}">&lt;</Button>
+    <TextBox Text="{Binding CurrentPage, UpdateSourceTrigger=LostFocus}"
+             MinWidth="35" />
+    <TextBlock Text="{Binding TotalPages, StringFormat=' of {0} '}"
+               VerticalAlignment="Center" />
+    <Button Command="{Binding NextPageCommand}">&gt;</Button>
+  </StackPanel>
+</UserControl>

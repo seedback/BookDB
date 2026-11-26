@@ -1,0 +1,38 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BookDB.App"
+             xmlns:local="using:BookDB"
+             xmlns:semi="using:Semi.Avalonia"
+             RequestedThemeVariant="Default">
+  <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+  <Application.DataTemplates>
+    <local:ViewLocator />
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <semi:SemiTheme />
+    <StyleInclude Source="avares://BookDB/Themes/AppStyles.axaml" />
+    <Style Selector="TableViewColumnHeader">
+      <Setter Property="Margin" Value="0,0,0,0" />
+      <Setter Property="Padding" Value="5, 0, 0, 0" />
+    </Style>
+    <Style Selector="TableViewCell">
+      <Setter Property="BorderThickness" Value="0 0 1 0" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TableViewLineBrush}" />
+      <Setter Property="Margin" Value="0,0,3,0" />
+      <Setter Property="Padding" Value="7.5, 0, 7.5, 0" />
+    </Style>
+
+    <Style Selector="TableViewRow">
+      <Setter Property="Margin" Value="0, 0, 0, 0" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+  </Application.Styles>
+
+  <Application.Resources>
+    <x:Double x:Key="TableViewCellMinHeight">28</x:Double>
+    <!-- <Thickness x:Key="TableViewCellPadding">7.5, 0, 7.5, 0</Thickness> -->
+  </Application.Resources>
+
+</Application>

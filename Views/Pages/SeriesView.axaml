@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BookDB.ViewModels.Pages"
+             xmlns:local="using:BookDB.Views.Components"
+             x:Class="BookDB.Views.Pages.SeriesView"
+             x:DataType="vm:SeriesViewModel">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Margin="2"
+                Spacing="2">
+                <Button Content="{Binding Locale[SeriesPage_RegisterNewSeries]}"
+                        Click="OnRegisterNewSeriesClick"/>
+    </StackPanel>
+    <local:PagerControl DockPanel.Dock="Bottom"
+                        HorizontalAlignment="Center"
+                        DataContext="{Binding Pager}" />
+    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  AllowAutoHide="False"
+                  Classes="InsetContent">
+      <TableView Name="MainTable"
+                 ItemsSource="{Binding Series}"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch">
+        <TableView.Columns>
+          <TableViewColumn Header="{Binding Locale[SeriesPage_TableColumn_ID]}"
+                           Width="30"
+                           CanUserResize="False"
+                           Binding="{Binding RecordId}"/>
+          <TableViewColumn Header="{Binding Locale[SeriesPage_TableColumn_Title]}"
+                           Width="Auto"
+                           Binding="{Binding Title}" />
+          <TableViewColumn Header="{Binding Locale[SeriesPage_TableColumn_ParentTitle]}"
+                           Width="Auto"
+                           Binding="{Binding ParentTitle}" />
+
+        </TableView.Columns>
+      </TableView>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

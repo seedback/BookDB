@@ -1,0 +1,16 @@
+<Window
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:BookDB.ViewModels.Windows.RegisteringWindows"
+  x:Class="BookDB.Views.Windows.RegisteringWindows.RegisterNewSeriesWindow"
+  x:DataType="vm:RegisterNewSeriesWindowViewModel"
+  Title="{Binding Locale[RegisterNewSeriesWindow_WindowTitle]}"
+  Width="500"
+  Height="400"
+  WindowStartupLocation="CenterOwner"
+  ShowInTaskbar="False"
+  CanResize="False">
+
+  <TextBlock Text="{Binding Locale[RegisterNewSeriesWindow_NotImplemented]}" />
+
+</Window>

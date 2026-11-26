@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BookDB.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="720"
+        x:Class="BookDB.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="BookDB"
+        Width="800" Height="600"
+        WindowStartupLocation="CenterScreen">
+
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+    to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top"
+            Background="{DynamicResource SemiBlue2}"
+            BorderThickness="0, 0, 0, 1"
+            BorderBrush="{DynamicResource SemiColorBorder}">
+      <StackPanel Height="40">
+        <TextBlock FontSize="35"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Text="{Binding Locale[TitleText]}" />
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom"
+            BorderThickness="0, 1, 0, 0"
+            BorderBrush="{DynamicResource SemiColorBorder}"
+            Padding="0,2,0,2">
+      <StackPanel HorizontalAlignment="Right"
+                  Orientation="Horizontal"
+                  Spacing="2">
+        <Button Content="English" Click="SwitchToEnglish" />
+        <Button Content="Norsk" Click="SwitchToNorwegian"/>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Left"
+            BorderThickness="0, 0, 1, 0"
+            BorderBrush="{DynamicResource SemiColorBorder}"
+            Padding="2">
+      <StackPanel Spacing="2"
+                  MinWidth="100">
+        <Button Content="{Binding Locale[PageButtons_BooksText]}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Margin="0, 1, 0, 0"
+                Command="{Binding ShowBooksCommand}" />
+        <Button Content="{Binding Locale[PageButtons_AuthorsText]}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Command="{Binding ShowAuthorsCommand}" />
+        <Button Content="{Binding Locale[PageButtons_SeriesText]}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Command="{Binding ShowSeriesCommand}" />
+        <Button Content="{Binding Locale[PageButtons_GenresText]}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Command="{Binding ShowGenresCommand}" />
+      </StackPanel>
+    </Border>
+
+    <ContentControl Content="{Binding CurrentContent}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Margin="2" />
+  </DockPanel>
+
+</Window>

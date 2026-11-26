@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+  
+    Version 2.0
+  
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+  
+    Example:
+  
+    ... ado.net/XML headers/schema ...
+    <resheader name="resmimetype">
+      <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+      <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+      <value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value>
+    </resheader>
+    <resheader name="writer">
+      <value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
+    </resheader>
+  -->
+
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="TitleText" xml:space="preserve">
+    <value>Bok Database</value>
+  </data>
+
+  <data name="PageButtons_BooksText" xml:space="preserve">
+    <value>Bøker</value>
+  </data>
+
+  <data name="PageButtons_AuthorsText" xml:space="preserve">
+    <value>Forfattere</value>
+  </data>
+
+  <data name="PageButtons_SeriesText" xml:space="preserve">
+    <value>Serier</value>
+  </data>
+
+  <data name="PageButtons_GenresText" xml:space="preserve">
+    <value>Sjangere</value>
+  </data>
+
+  <data name="AuthorsPage_TableColumn_ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+
+  <data name="AuthorsPage_RegisterNewAuthor" xml:space="preserve">
+    <value>Registrer ny forfatter</value>
+  </data>
+
+  <data name="AuthorsPage_TableColumn_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+
+  <data name="AuthorsPage_TableColumn_ParentName" xml:space="preserve">
+    <value>Pseudonym haver</value>
+  </data>
+
+  <data name="BooksPage_RegisterNewBook" xml:space="preserve">
+    <value>Registrer ny bok</value>
+  </data>
+
+  <data name="BooksPage_TableColumn_ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+
+  <data name="BooksPage_TableColumn_Title" xml:space="preserve">
+    <value>Tittel</value>
+  </data>
+  <data name="BooksPage_TableColumn_Authors" xml:space="preserve">
+    <value>Forfattere</value>
+  </data>
+  <data name="BooksPage_TableColumn_LanguageOriginal" xml:space="preserve">
+    <value>Originalspråk</value>
+  </data>
+  <data name="BooksPage_TableColumn_LanguagePrinted" xml:space="preserve">
+    <value>Utgitt språk</value>
+  </data>
+  <data name="BooksPage_TableColumn_YearWritten" xml:space="preserve">
+    <value>År skrevet</value>
+  </data>
+  <data name="BooksPage_TableColumn_YearPrinted" xml:space="preserve">
+    <value>År printet</value>
+  </data>
+  <data name="GenresPage_RegisterNewGenre" xml:space="preserve">
+    <value>Registrer ny sjanger</value>
+  </data>
+  <data name="GenresPage_TableColumn_ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="GenresPage_TableColumn_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="GenresPage_TableColumn_ParentGenre" xml:space="preserve">
+    <value>Oversjanger</value>
+  </data>
+  <data name="SeriesPage_RegisterNewSeries" xml:space="preserve">
+    <value>Registrer ny serie</value>
+  </data>
+  <data name="SeriesPage_TableColumn_ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="SeriesPage_TableColumn_Title" xml:space="preserve">
+    <value>Tittel</value>
+  </data>
+  <data name="SeriesPage_TableColumn_ParentTitle" xml:space="preserve">
+    <value>Overserie</value>
+  </data>
+
+
+</root>
