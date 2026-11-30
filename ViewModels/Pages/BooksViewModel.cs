@@ -9,7 +9,7 @@ public partial class BooksViewModel : ViewModelBase
 {
   public PagerControlViewModel Pager { get; } = new() { TotalPages = 1 };
 
-  public ObservableCollection<Book> Books { get; set; } =
+  public ObservableCollection<BookRecord> Books { get; set; } =
   [
     new(1, "Harry Potter", "", "", "", 1998, 1999),
     new(2, "Mockingjay", "", "", "", 1998, 1999),

@@ -9,7 +9,7 @@ public partial class GenresViewModel : ViewModelBase
 {
   public PagerControlViewModel Pager { get; } = new() { TotalPages = 1 };
 
-  public ObservableCollection<Genre> Genres { get; set; } =
+  public ObservableCollection<GenreRecord> Genres { get; set; } =
 [
   new(1, "Fantasy", ""),
     new(2, "Sci-fi", ""),

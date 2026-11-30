@@ -9,7 +9,7 @@ public partial class AuthorsViewModel : ViewModelBase
 {
   public PagerControlViewModel Pager { get; } = new() { TotalPages = 1 };
 
-  public ObservableCollection<Author> Authors { get; set; } =
+  public ObservableCollection<AuthorRecord> Authors { get; set; } =
 [
   new(1, "Rowling, J. K.", ""),
     new(2, "Person, Some", ""),

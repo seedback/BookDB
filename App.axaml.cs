@@ -5,6 +5,7 @@ using BookDB.ViewModels;
 using BookDB.Views;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using BookDB.Database;
 
 namespace BookDB;
 
@@ -23,6 +24,8 @@ public partial class App : Application
     {
       desktop.MainWindow = new MainWindow { DataContext = new MainViewModel() };
     }
+
+    DatabaseInitializer.Initialize();
 
     base.OnFrameworkInitializationCompleted();
   }
