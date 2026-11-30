@@ -1,0 +1,30 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:BookDB.ViewModels.Components"
+  x:Class="BookDB.Views.Components.FilePickerControl"
+  x:DataType="vm:FilePickerControlViewModel"
+  x:Name="Root">
+
+  <Grid ColumnDefinitions="*,Auto,Auto"
+        ColumnSpacing="5">
+
+    <TextBox
+      Grid.Column="0"
+      Text="{Binding FilePath, ElementName=Root, Mode=OneWay}"
+      PlaceholderText="{Binding Locale[FilePickerControl_PlaceholderText]}"
+      IsReadOnly="True" />
+
+    <Button
+      Grid.Column="1"
+      Content="{Binding Locale[FilePickerControl_Browse]}"
+      Click="OnBrowseClick" />
+
+    <Button
+      Grid.Column="2"
+      Content="{Binding Locale[FilePickerControl_Clear]}"
+      Click="OnClearClick" />
+
+  </Grid>
+
+</UserControl>
