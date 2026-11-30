@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Avalonia_Test.Services;
+namespace BookDB.Services;
 
 public static class AppDataPaths
 {
