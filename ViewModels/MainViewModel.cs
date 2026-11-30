@@ -38,4 +38,10 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentContent = new GenresViewModel();
     }
+
+    [RelayCommand]
+    public void ShowAdvanced()
+    {
+        CurrentContent = new AdvancedViewModel();
+    }
 }

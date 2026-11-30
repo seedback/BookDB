@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BookDB.ViewModels.Pages"
+             xmlns:components="using:BookDB.Views.Components"
+             x:Class="BookDB.Views.Pages.AdvancedView"
+             x:DataType="vm:AdvancedViewModel">
+  <StackPanel>
+    <TextBlock Text="{Binding Locale[AdvancedPage_TableOverrideWarning]}" />
+
+  </StackPanel>
+</UserControl>

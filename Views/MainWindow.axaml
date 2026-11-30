@@ -45,27 +45,38 @@
     <Border DockPanel.Dock="Left"
             BorderThickness="0, 0, 1, 0"
             BorderBrush="{DynamicResource SemiColorBorder}"
-            Padding="2">
-      <StackPanel Spacing="2"
-                  MinWidth="100">
-        <Button Content="{Binding Locale[PageButtons_BooksText]}"
+            Padding="2"
+            VerticalAlignment="Stretch">
+      <DockPanel VerticalAlignment="Stretch"
+                  LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top"
+                    Spacing="2"
+                    MinWidth="100">
+          <Button Content="{Binding Locale[PageButtons_BooksText]}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Margin="0, 1, 0, 0"
+                  Command="{Binding ShowBooksCommand}" />
+          <Button Content="{Binding Locale[PageButtons_AuthorsText]}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Command="{Binding ShowAuthorsCommand}" />
+          <Button Content="{Binding Locale[PageButtons_SeriesText]}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Command="{Binding ShowSeriesCommand}" />
+          <Button Content="{Binding Locale[PageButtons_GenresText]}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Command="{Binding ShowGenresCommand}" />
+
+        </StackPanel>
+        <Button DockPanel.Dock="Bottom"
+                Content="{Binding Locale[PageButtons_AdvancedText]}"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center"
-                Margin="0, 1, 0, 0"
-                Command="{Binding ShowBooksCommand}" />
-        <Button Content="{Binding Locale[PageButtons_AuthorsText]}"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                Command="{Binding ShowAuthorsCommand}" />
-        <Button Content="{Binding Locale[PageButtons_SeriesText]}"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                Command="{Binding ShowSeriesCommand}" />
-        <Button Content="{Binding Locale[PageButtons_GenresText]}"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                Command="{Binding ShowGenresCommand}" />
-      </StackPanel>
+                Command="{Binding ShowAdvancedCommand}" />
+      </DockPanel>
     </Border>
 
     <ContentControl Content="{Binding CurrentContent}"
