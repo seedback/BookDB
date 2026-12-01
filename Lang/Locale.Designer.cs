@@ -58,6 +58,42 @@ namespace BookDB.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to These options override the existing database tables. Only use if the database is empty, or you know what you&apos;re doing..
+        /// </summary>
+        public static string AdvancedPage_TableOverrideWarning {
+            get {
+                return ResourceManager.GetString("AdvancedPage_TableOverrideWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select &quot;Authors&quot; export.
+        /// </summary>
+        public static string AdvancedView_SelectAuthorsExportText {
+            get {
+                return ResourceManager.GetString("AdvancedView_SelectAuthorsExportText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select &quot;BookToAuthors&quot; export.
+        /// </summary>
+        public static string AdvancedView_SelectBookAuthorsExportText {
+            get {
+                return ResourceManager.GetString("AdvancedView_SelectBookAuthorsExportText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select &quot;Books&quot; export.
+        /// </summary>
+        public static string AdvancedView_SelectBookExportText {
+            get {
+                return ResourceManager.GetString("AdvancedView_SelectBookExportText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Register new author.
         /// </summary>
         public static string AuthorsPage_RegisterNewAuthor {
@@ -162,6 +198,33 @@ namespace BookDB.Lang {
         public static string BooksPage_TableColumn_YearWritten {
             get {
                 return ResourceManager.GetString("BooksPage_TableColumn_YearWritten", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Brose....
+        /// </summary>
+        public static string FilePickerControl_Browse {
+            get {
+                return ResourceManager.GetString("FilePickerControl_Browse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear.
+        /// </summary>
+        public static string FilePickerControl_Clear {
+            get {
+                return ResourceManager.GetString("FilePickerControl_Clear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No file selected.
+        /// </summary>
+        public static string FilePickerControl_PlaceholderText {
+            get {
+                return ResourceManager.GetString("FilePickerControl_PlaceholderText", resourceCulture);
             }
         }
         

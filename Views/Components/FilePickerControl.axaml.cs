@@ -8,29 +8,17 @@ namespace BookDB.Views.Components;
 
 public partial class FilePickerControl : UserControl
 {
-  public static readonly StyledProperty<string?> FilePathProperty =
-    AvaloniaProperty.Register<FilePickerControl, string?>(
-      nameof(FilePath),
-      defaultBindingMode: BindingMode.TwoWay
-    );
+  [GeneratedStyledProperty(DefaultValue = "All files")]
+  public partial string FileType { get; set; }
 
-  public string? FilePath
-  {
-    get => GetValue(FilePathProperty);
-    set => SetValue(FilePathProperty, value);
-  }
+  [GeneratedStyledProperty(DefaultValue = "*")]
+  public partial string FileExtension { get; set; }
 
-  public static readonly StyledProperty<string> PickerTitleProperty =
-    AvaloniaProperty.Register<FilePickerControl, string>(
-      nameof(PickerTitle),
-      "Select file"
-    );
+  [GeneratedStyledProperty(DefaultBindingMode = BindingMode.TwoWay)]
+  public partial string? FilePath { get; set; }
 
-  public string PickerTitle
-  {
-    get => GetValue(PickerTitleProperty);
-    set => SetValue(PickerTitleProperty, value);
-  }
+  [GeneratedStyledProperty(DefaultValue = "Select file")]
+  public partial string PickerTitle { get; set; }
 
   public FilePickerControl()
   {
@@ -51,13 +39,13 @@ public partial class FilePickerControl : UserControl
       {
         Title = PickerTitle,
         AllowMultiple = false,
-        FileTypeFilter = new[]
-        {
-          new FilePickerFileType("CSV files")
+        FileTypeFilter =
+        [
+          new FilePickerFileType(FileType)
           {
-            Patterns = new[] { "*.csv" }
+            Patterns = [FileExtension]
           }
-        }
+        ]
       }
     );
 

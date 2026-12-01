@@ -126,6 +126,33 @@
   <data name="SeriesPage_TableColumn_ParentTitle" xml:space="preserve">
     <value>Parent Series</value>
   </data>
+  <data name="PageButtons_AdvancedText" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="AdvancedPage_TableOverrideWarning" xml:space="preserve">
+    <value>These options override the existing database tables. Only use if the database is empty, or you know what you're doing.</value>
+  </data>
+  <data name="AdvancedView_SelectBookExport" xml:space="preserve">
+    <value>Select "Books" export</value>
+  </data>
+  <data name="AdvancedView_SelectAuthorsExport" xml:space="preserve">
+    <value>Select "Authors" export</value>
+  </data>
+  <data name="AdvancedView_SelectBookAuthorsExport" xml:space="preserve">
+    <value>Select "BookToAuthors" export</value>
+  </data>
+  <data name="AdvancedView_ImportTables" xml:space="preserve">
+    <value>Import tables</value>
+  </data>
+  <data name="FilePickerControl_PlaceholderText" xml:space="preserve">
+    <value>No file selected</value>
+  </data>
+  <data name="FilePickerControl_Browse" xml:space="preserve">
+    <value>Brose...</value>
+  </data>
+  <data name="FilePickerControl_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
   <data name="PagerControl_TotalPagesStringFormat" xml:space="preserve">
     <value> of {0} </value>
   </data>

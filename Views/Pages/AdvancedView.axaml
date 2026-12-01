@@ -5,7 +5,46 @@
              x:Class="BookDB.Views.Pages.AdvancedView"
              x:DataType="vm:AdvancedViewModel">
   <StackPanel>
-    <TextBlock Text="{Binding Locale[AdvancedPage_TableOverrideWarning]}" />
+    <Border BorderBrush="{DynamicResource SemiColorDanger}"
+            BorderThickness="2"
+            CornerRadius="10"
+            Padding="5">
+      <TextBlock Text="{Binding Locale[AdvancedPage_TableOverrideWarning]}"
+                 Classes="Danger"
+                 Margin="10" />
+    </Border>
 
+    <StackPanel Spacing="10">
+
+      <TextBlock Text="Books" />
+
+      <components:FilePickerControl
+        PickerTitle="{Binding Locale[AdvancedView_SelectBookExport]}"
+        FileType="XML files"
+        FileExtension=".xml"
+        FilePath="{Binding BooksFilePath}" />
+
+      <TextBlock Text="Authors" />
+
+      <components:FilePickerControl
+        PickerTitle="{Binding Locale[AdvancedView_SelectAuthorsExport]}"
+        FileType="XML files"
+        FileExtension=".xml"
+        FilePath="{Binding AuthorsFilePath}" />
+
+      <TextBlock Text="Book authors" />
+
+      <components:FilePickerControl
+        PickerTitle="{Binding Locale[AdvancedView_SelectBookAuthorsExport]}"
+        FileType="XML files"
+        FileExtension=".xml"
+        FilePath="{Binding BookAuthorsFilePath}" />
+
+      <Button
+        Content="Locale[AdvancedView_ImportDatabase]"
+        Command="{Binding ImportCommand}"
+        HorizontalAlignment="Right" />
+
+    </StackPanel>
   </StackPanel>
 </UserControl>

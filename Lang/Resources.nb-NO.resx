@@ -126,6 +126,33 @@
   <data name="SeriesPage_TableColumn_ParentTitle" xml:space="preserve">
     <value>Overserie</value>
   </data>
+  <data name="PageButtons_AdvancedText" xml:space="preserve">
+    <value>Avansert</value>
+  </data>
+  <data name="AdvancedPage_TableOverrideWarning" xml:space="preserve">
+    <value>Disse valgene overskriver eksisterende tabeller. Bruk dem kun hvis databasen er tom, eller du vet hva du driver med.</value>
+  </data>
+  <data name="AdvancedView_SelectBookExport" xml:space="preserve">
+    <value>Velg "Books" eksport</value>
+  </data>
+  <data name="AdvancedView_SelectAuthorsExport" xml:space="preserve">
+    <value>Velg "Authors" eksport</value>
+  </data>
+  <data name="AdvancedView_SelectBookAuthorsExport" xml:space="preserve">
+    <value>Velg "BookToAuthors" eksport</value>
+  </data>
+  <data name="AdvancedView_ImportTables" xml:space="preserve">
+    <value>Importer tabeller</value>
+  </data>
+  <data name="FilePickerControl_PlaceholderText" xml:space="preserve">
+    <value>Ingen valgt fil</value>
+  </data>
+  <data name="FilePickerControl_Browse" xml:space="preserve">
+    <value>Finn...</value>
+  </data>
+  <data name="FilePickerControl_Clear" xml:space="preserve">
+    <value>Tøm</value>
+  </data>
   <data name="PagerControl_TotalPagesStringFormat" xml:space="preserve">
     <value> av {0} </value>
   </data>
