@@ -126,6 +126,9 @@
   <data name="SeriesPage_TableColumn_ParentTitle" xml:space="preserve">
     <value>Parent Series</value>
   </data>
+  <data name="PagerControl_TotalPagesStringFormat" xml:space="preserve">
+    <value> of {0} </value>
+  </data>
 
 
 </root>

@@ -3,6 +3,7 @@
              x:Class="BookDB.App"
              xmlns:local="using:BookDB"
              xmlns:semi="using:Semi.Avalonia"
+             xmlns:converters="using:BookDB.Converters"
              RequestedThemeVariant="Default">
   <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
@@ -31,8 +32,8 @@
   </Application.Styles>
 
   <Application.Resources>
-    <x:Double x:Key="TableViewCellMinHeight">28</x:Double>
-    <!-- <Thickness x:Key="TableViewCellPadding">7.5, 0, 7.5, 0</Thickness> -->
+    <converters:LocalizedStringFormatConverter
+      x:Key="LocalizedStringFormat" />
   </Application.Resources>
 
 </Application>

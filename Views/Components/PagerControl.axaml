@@ -9,8 +9,14 @@
     <Button Command="{Binding PreviousPageCommand}">&lt;</Button>
     <TextBox Text="{Binding CurrentPage, UpdateSourceTrigger=LostFocus}"
              MinWidth="35" />
-    <TextBlock Text="{Binding TotalPages, StringFormat=' of {0} '}"
-               VerticalAlignment="Center" />
+    <TextBlock VerticalAlignment="Center">
+      <TextBlock.Text>
+        <MultiBinding Converter="{StaticResource LocalizedStringFormat}">
+          <Binding Path="Locale[PagerControl_TotalPagesStringFormat]" />
+          <Binding Path="TotalPages" />
+        </MultiBinding>
+      </TextBlock.Text>
+    </TextBlock>
     <Button Command="{Binding NextPageCommand}">&gt;</Button>
   </StackPanel>
 </UserControl>

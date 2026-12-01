@@ -202,6 +202,15 @@ namespace BookDB.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Advanced.
+        /// </summary>
+        public static string PageButtons_AdvancedText {
+            get {
+                return ResourceManager.GetString("PageButtons_AdvancedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Authors.
         /// </summary>
         public static string PageButtons_AuthorsText {
@@ -234,6 +243,15 @@ namespace BookDB.Lang {
         public static string PageButtons_SeriesText {
             get {
                 return ResourceManager.GetString("PageButtons_SeriesText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  of {0} .
+        /// </summary>
+        public static string PagerControl_TotalPagesStringFormat {
+            get {
+                return ResourceManager.GetString("PagerControl_TotalPagesStringFormat", resourceCulture);
             }
         }
         
