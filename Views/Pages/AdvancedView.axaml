@@ -11,7 +11,8 @@
             Padding="5">
       <TextBlock Text="{Binding Locale[AdvancedPage_TableOverrideWarning]}"
                  Classes="Danger"
-                 Margin="10" />
+                 Margin="10"
+                 TextWrapping="Wrap" />
     </Border>
 
     <StackPanel Spacing="10">
@@ -41,7 +42,7 @@
         FilePath="{Binding BookAuthorsFilePath}" />
 
       <Button
-        Content="Locale[AdvancedView_ImportDatabase]"
+        Content="{Binding Locale[AdvancedView_ImportTables]}"
         Command="{Binding ImportCommand}"
         HorizontalAlignment="Right" />
 

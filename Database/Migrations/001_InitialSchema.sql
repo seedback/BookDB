@@ -3,6 +3,7 @@ CREATE TABLE Books (
   Title TEXT NOT NULL,
   OriginalTitle TEXT,
   YearWritten INTEGER,
+  YearTranslated INTEGER,
   YearPrinted INTEGER,
   ISBN TEXT,
   DateRegistered TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,

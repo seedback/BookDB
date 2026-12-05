@@ -67,29 +67,38 @@ namespace BookDB.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Import tables.
+        /// </summary>
+        public static string AdvancedView_ImportTables {
+            get {
+                return ResourceManager.GetString("AdvancedView_ImportTables", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select &quot;Authors&quot; export.
         /// </summary>
-        public static string AdvancedView_SelectAuthorsExportText {
+        public static string AdvancedView_SelectAuthorsExport {
             get {
-                return ResourceManager.GetString("AdvancedView_SelectAuthorsExportText", resourceCulture);
+                return ResourceManager.GetString("AdvancedView_SelectAuthorsExport", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Select &quot;BookToAuthors&quot; export.
         /// </summary>
-        public static string AdvancedView_SelectBookAuthorsExportText {
+        public static string AdvancedView_SelectBookAuthorsExport {
             get {
-                return ResourceManager.GetString("AdvancedView_SelectBookAuthorsExportText", resourceCulture);
+                return ResourceManager.GetString("AdvancedView_SelectBookAuthorsExport", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Select &quot;Books&quot; export.
         /// </summary>
-        public static string AdvancedView_SelectBookExportText {
+        public static string AdvancedView_SelectBookExport {
             get {
-                return ResourceManager.GetString("AdvancedView_SelectBookExportText", resourceCulture);
+                return ResourceManager.GetString("AdvancedView_SelectBookExport", resourceCulture);
             }
         }
         
