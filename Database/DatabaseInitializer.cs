@@ -2,12 +2,13 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Microsoft.Data.Sqlite;
 
 namespace BookDB.Database;
 
-public static class DatabaseInitializer
+public static partial class DatabaseInitializer
 {
   private const string MigrationPrefix = "Database.Migrations.";
 
@@ -18,16 +19,16 @@ public static class DatabaseInitializer
 
   public static void Initialize()
   {
-    var migrations = GetMigrations();
+    Migration[] migrations = GetMigrations();
 
-    using var connection = DatabaseConnection.Open();
-    using var transaction = connection.BeginTransaction();
+    using SqliteConnection connection = DatabaseConnection.Open();
+    using SqliteTransaction transaction = connection.BeginTransaction();
 
-    var currentVersion = GetDatabaseVersion(
+    int currentVersion = GetDatabaseVersion(
       connection, transaction
     );
 
-    var latestVersion = migrations[^1].Version;
+    int latestVersion = migrations[^1].Version;
 
     if (currentVersion > latestVersion)
     {
@@ -36,7 +37,7 @@ public static class DatabaseInitializer
       );
     }
 
-    foreach (var migration in migrations)
+    foreach (Migration migration in migrations)
     {
       if (migration.Version <= currentVersion)
         continue;
@@ -49,9 +50,9 @@ public static class DatabaseInitializer
 
   private static Migration[] GetMigrations()
   {
-    var assembly = typeof(DatabaseInitializer).Assembly;
+    Assembly assembly = typeof(DatabaseInitializer).Assembly;
 
-    var migrations = assembly
+    Migration[] migrations = [.. assembly
       .GetManifestResourceNames()
       .Where(name =>
         name.StartsWith(MigrationPrefix, StringComparison.Ordinal)
@@ -59,8 +60,8 @@ public static class DatabaseInitializer
       )
       .Select(name =>
       {
-        var filename = name[MigrationPrefix.Length..];
-        var match = Regex.Match(filename, @"^(\d+)_.+\.sql$");
+        string filename = name[MigrationPrefix.Length..];
+        Match match = MigrationFilenameRegex().Match(filename);
 
         if (!match.Success)
         {
@@ -69,15 +70,14 @@ public static class DatabaseInitializer
           );
         }
 
-        var version = int.Parse(
+        int version = int.Parse(
           match.Groups[1].Value,
           CultureInfo.InvariantCulture
         );
 
         return new Migration(version, name);
       })
-      .OrderBy(migration => migration.Version)
-      .ToArray();
+      .OrderBy(migration => migration.Version)];
 
     if (migrations.Length == 0)
     {
@@ -86,7 +86,7 @@ public static class DatabaseInitializer
       );
     }
 
-    for (var i = 0; i < migrations.Length; i++)
+    for (int i = 0; i < migrations.Length; i++)
     {
       if (migrations[i].Version != i + 1)
       {
@@ -103,7 +103,7 @@ public static class DatabaseInitializer
     SqliteConnection connection,
     SqliteTransaction transaction)
   {
-    using var command = connection.CreateCommand();
+    using SqliteCommand command = connection.CreateCommand();
 
     command.Transaction = transaction;
     command.CommandText = "PRAGMA user_version;";
@@ -116,16 +116,16 @@ public static class DatabaseInitializer
     SqliteTransaction transaction,
     Migration migration)
   {
-    var assembly = typeof(DatabaseInitializer).Assembly;
+    Assembly assembly = typeof(DatabaseInitializer).Assembly;
 
-    using var stream = assembly.GetManifestResourceStream(
+    using Stream stream = assembly.GetManifestResourceStream(
       migration.ResourceName
     ) ?? throw new InvalidOperationException(
       $"Migration not found: {migration.ResourceName}"
     );
 
-    using var reader = new StreamReader(stream);
-    using var command = connection.CreateCommand();
+    using StreamReader reader = new(stream);
+    using SqliteCommand command = connection.CreateCommand();
 
     command.Transaction = transaction;
     command.CommandText = reader.ReadToEnd();
@@ -136,4 +136,7 @@ public static class DatabaseInitializer
 
     command.ExecuteNonQuery();
   }
+
+  [GeneratedRegex(@"^(\d+)_.+\.sql$")]
+  private static partial Regex MigrationFilenameRegex();
 }

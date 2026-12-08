@@ -2,9 +2,9 @@ using Microsoft.Data.Sqlite;
 
 namespace BookDB.Database.Repositories;
 
-public abstract class RepositoryBase
+public static class RepositoryUtils
 {
-  protected static string? GetReaderStringOrNull(
+  public static string? GetReaderStringOrNull(
       SqliteDataReader reader,
       string column)
   {
@@ -14,7 +14,7 @@ public abstract class RepositoryBase
         : reader.GetString(index);
   }
 
-  protected static int? GetReaderIntOrNull(SqliteDataReader reader,
+  public static int? GetReaderIntOrNull(SqliteDataReader reader,
                                            string column)
   {
     int index = reader.GetOrdinal(column);
@@ -23,7 +23,7 @@ public abstract class RepositoryBase
         : reader.GetInt32(index);
   }
 
-  protected static long? GetReaderLongOrNull(SqliteDataReader reader,
+  public static long? GetReaderLongOrNull(SqliteDataReader reader,
                                              string column)
   {
     int index = reader.GetOrdinal(column);

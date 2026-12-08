@@ -15,7 +15,7 @@ public static class DatabaseConnection
 
   public static SqliteConnection Open()
   {
-    var connection = new SqliteConnection(ConnectionString);
+    SqliteConnection connection = new(ConnectionString);
 
     try
     {

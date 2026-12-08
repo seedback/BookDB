@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using BookDB.Models;
 using Microsoft.Data.Sqlite;
+using static BookDB.Database.Repositories.RepositoryUtils;
 
 namespace BookDB.Database.Repositories;
 
-public class BookRepository : RepositoryBase
+public class BookRepository
 {
   private BookRepository() { }
+
   public static List<Book> GetAll()
   {
     using SqliteConnection connection = DatabaseConnection.Open();
