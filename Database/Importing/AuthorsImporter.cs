@@ -7,7 +7,7 @@ namespace BookDB.Database.Importing;
 
 public static class AuthorsImporter
 {
-  public static void ImportAuthorsTable(string? filePath)
+  public static Dictionary<long, long> ImportAuthorsTable(string? filePath)
   {
     List<XElement> authorTable = AccessXmlReader.ReadTable(filePath, "Author");
     List<Author> idLessAuthors = [];
@@ -22,9 +22,11 @@ public static class AuthorsImporter
       string? parentId = authorElement.Element("parent_id")?.Value;
       string? dateRegistered = authorElement.Element("date_registered")?.Value;
 
-      if (ImporterUtils.HasAnyValue([firstName, lastName], "title", "book", id))
+      if (!ImporterUtils.HasAnyValue(
+          [firstName, lastName], "first and last name", "author", id))
         continue;
 
+      author.Id = long.Parse(id);
       author.FirstName = firstName;
       author.LastName = lastName;
       if (parentId != null) author.ParentId = long.Parse(parentId);
@@ -39,5 +41,7 @@ public static class AuthorsImporter
         idLessAuthors, AuthorRepository.Insert,
         author =>
             $"Author with first name {author.FirstName} and last name {author.LastName}");
+
+    return idMap;
   }
 }

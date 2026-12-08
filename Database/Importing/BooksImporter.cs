@@ -26,7 +26,7 @@ public static class BooksImporter
       string? isbn = bookElement.Element("isbn")?.Value;
       string? dateRegistered = bookElement.Element("date_registered")?.Value;
 
-      if (ImporterUtils.HasAnyValue([title], "title", "book", id)) continue;
+      if (!ImporterUtils.HasAnyValue([title], "title", "book", id)) continue;
 
       book.Id = long.Parse(id);
       book.Title = title;
