@@ -1,8 +1,7 @@
 namespace BookDB.Models;
 
-public class Book
+public class Book : RecordBase
 {
-  public long? Id { get; set; }
   public string? Title { get; set; }
   public string? OriginalTitle { get; set; }
   public int? YearWritten { get; set; }

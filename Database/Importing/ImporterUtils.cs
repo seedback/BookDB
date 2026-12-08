@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
+using BookDB.Models;
 
 namespace BookDB.Database.Importing;
 
@@ -36,6 +39,50 @@ public static partial class ImporterUtils
     }
 
     return dateString;
+  }
+
+  public static bool HasAnyValue(List<string?> values,
+                                 string fieldName,
+                                 string tableName,
+                                 string? id)
+  {
+    if (values.Any(value => value != null)) return true;
+    Debug.Print(
+        $"Missing {fieldName} on imported {tableName} ID {id}");
+    return false;
+  }
+
+  public static void InsertRecord<T>(
+      T record,
+      List<T> idlessRecords,
+      Dictionary<long, long> idMap,
+      Func<T, long> insertCallback)
+      where T : RecordBase
+  {
+    long id = record.Id ?? throw new InvalidOperationException("Record is missing ID.");
+    if (id == -1)
+    {
+      idlessRecords.Add(record);
+      return;
+    }
+
+    long newId = insertCallback(record);
+    idMap.Add(id, newId);
+  }
+
+  public static void InsertIdLessRecords<T>(
+      List<T> idlessRecords,
+      Func<T, long> insertCallback,
+      Func<T, string> describeRecord)
+      where T : RecordBase
+  {
+    foreach (T rec in idlessRecords)
+    {
+      insertCallback(rec);
+      Debug.Print(
+          $"WARNING: {describeRecord(rec)} did not have an original ID. "
+          + "The record will be added to the end of the table, but any relationships WILL fail.");
+    }
   }
 
   [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}$")]

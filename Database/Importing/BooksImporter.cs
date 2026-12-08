@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Xml.Linq;
 using BookDB.Database.Repositories;
 using BookDB.Models;
@@ -11,7 +10,7 @@ public static class BooksImporter
   public static Dictionary<long, long> ImportBooksTable(string? filePath)
   {
     List<XElement> bookTable = AccessXmlReader.ReadTable(filePath, "Book");
-    List<Book> idlessBooks = new();
+    List<Book> idLessBooks = [];
     Dictionary<long, long> idMap = [];
 
     foreach (XElement bookElement in bookTable)
@@ -26,41 +25,28 @@ public static class BooksImporter
       string? yearPrinted = bookElement.Element("year_printed")?.Value;
       string? isbn = bookElement.Element("isbn")?.Value;
       string? dateRegistered = bookElement.Element("date_registered")?.Value;
-      
-      if (title == null)
-      {
-        Debug.Print(
-            $"Missing title on imported book ID {
-              bookElement.Element("id")?.Value
-            }");
-        continue;
-      }
+
+      if (ImporterUtils.HasAnyValue([title], "title", "book", id)) continue;
 
       book.Id = long.Parse(id);
       book.Title = title;
       book.OriginalTitle = originalTitle;
       book.YearWritten = ImporterUtils.GetYearOrNullFromString(yearWritten);
-      book.YearTranslated = ImporterUtils.GetYearOrNullFromString(yearTranslated);
+      book.YearTranslated =
+          ImporterUtils.GetYearOrNullFromString(yearTranslated);
       book.YearPrinted = ImporterUtils.GetYearOrNullFromString(yearPrinted);
       book.Isbn = isbn;
-      book.DateRegistered = ImporterUtils.GetDateOrNullFromString(dateRegistered);
+      book.DateRegistered =
+          ImporterUtils.GetDateOrNullFromString(dateRegistered);
 
-      if (book.Id == -1)
-      {
-        idlessBooks.Add(book);
-        continue;
-      }
-      long newId = BookRepository.Insert(book);
-      Debug.Assert(book.Id != null, "Book is missing ID.");
-      idMap.Add((long)book.Id, newId);
+      ImporterUtils.InsertRecord(book, idLessBooks, idMap,
+          BookRepository.Insert);
     }
 
-    foreach (Book book in idlessBooks)
-    {
-      BookRepository.Insert(book);
-      Debug.Print($"WARNING: Book with title {book.Title} did not have an original ID. "
-                  + "The book will be added to the end of the table, but any relationships WILL fail.");
-    }
+    ImporterUtils.InsertIdLessRecords(
+        idLessBooks, BookRepository.Insert,
+        book => $"Book with title {book.Title}");
+
     return idMap;
   }
 }
