@@ -26,8 +26,8 @@ public partial class FilePickerControl : UserControl
   }
 
   private async void OnBrowseClick(
-    object? sender,
-    RoutedEventArgs e)
+      object? sender,
+      RoutedEventArgs e)
   {
     var topLevel = TopLevel.GetTopLevel(this);
 
@@ -35,18 +35,18 @@ public partial class FilePickerControl : UserControl
       return;
 
     var files = await topLevel.StorageProvider.OpenFilePickerAsync(
-      new FilePickerOpenOptions
-      {
-        Title = PickerTitle,
-        AllowMultiple = false,
-        FileTypeFilter =
-        [
-          new FilePickerFileType(FileType)
-          {
-            Patterns = [FileExtension]
-          }
-        ]
-      }
+        new FilePickerOpenOptions
+        {
+            Title = PickerTitle,
+            AllowMultiple = false,
+            FileTypeFilter =
+            [
+                new FilePickerFileType(FileType)
+                {
+                    Patterns = [FileExtension]
+                }
+            ]
+        }
     );
 
     if (files.Count > 0 &&
@@ -57,8 +57,8 @@ public partial class FilePickerControl : UserControl
   }
 
   private void OnClearClick(
-    object? sender,
-    RoutedEventArgs e)
+      object? sender,
+      RoutedEventArgs e)
   {
     SetCurrentValue(FilePathProperty, null);
   }

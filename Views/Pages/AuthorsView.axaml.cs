@@ -8,6 +8,7 @@ public partial class AuthorsView : PageViewBase
 {
   protected override string TableKey => "AuthorsPage";
   protected override TableView LayoutTable => MainTable;
+
   public AuthorsView()
   {
     InitializeComponent();
@@ -18,7 +19,7 @@ public partial class AuthorsView : PageViewBase
     if (TopLevel.GetTopLevel(this) is not Window owner)
       return;
 
-    var dialog = new RegisterNewAuthorWindow();
+    RegisterNewAuthorWindow dialog = new();
 
     await dialog.ShowDialog(owner);
   }

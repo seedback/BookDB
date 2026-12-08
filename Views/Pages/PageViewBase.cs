@@ -14,7 +14,8 @@ public abstract class PageViewBase : UserControl
   protected abstract TableView LayoutTable { get; }
 
   // Debounces saving so a drag gesture (many Width changes) results in a single write.
-  private readonly DispatcherTimer _saveLayoutTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+  private readonly DispatcherTimer _saveLayoutTimer =
+      new() { Interval = TimeSpan.FromMilliseconds(500) };
 
   public PageViewBase()
   {
@@ -45,7 +46,8 @@ public abstract class PageViewBase : UserControl
     SaveColumnLayout();
   }
 
-  private void OnColumnPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+  private void OnColumnPropertyChanged(object? sender,
+                                       AvaloniaPropertyChangedEventArgs e)
   {
     if (e.Property == TableViewColumn.WidthProperty)
       _saveLayoutTimer.Start();

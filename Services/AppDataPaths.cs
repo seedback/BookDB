@@ -9,13 +9,13 @@ public static class AppDataPaths
     Path.Combine(AppContext.BaseDirectory, "Data");
 
   public static string Database =>
-    Path.Combine(DataDirectory, "database.sqlite");
+      Path.Combine(DataDirectory, "database.sqlite");
 
   public static string ColumnLayout =>
-    Path.Combine(DataDirectory, "column-layout.json");
+      Path.Combine(DataDirectory, "column-layout.json");
 
   public static string Settings =>
-    Path.Combine(DataDirectory, "settings.json");
+      Path.Combine(DataDirectory, "settings.json");
 
   static AppDataPaths()
   {

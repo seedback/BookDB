@@ -59,7 +59,8 @@ public static partial class ImporterUtils
       Func<T, long> insertCallback)
       where T : RecordBase
   {
-    long id = record.Id ?? throw new InvalidOperationException("Record is missing ID.");
+    long id = record.Id ??
+              throw new InvalidOperationException("Record is missing ID.");
     if (id == -1)
     {
       idlessRecords.Add(record);

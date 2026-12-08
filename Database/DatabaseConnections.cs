@@ -6,12 +6,12 @@ namespace BookDB.Database;
 public static class DatabaseConnection
 {
   private static readonly string ConnectionString =
-    new SqliteConnectionStringBuilder
-    {
-      DataSource = AppDataPaths.Database,
-      Mode = SqliteOpenMode.ReadWriteCreate,
-      ForeignKeys = true
-    }.ToString();
+      new SqliteConnectionStringBuilder
+      {
+          DataSource = AppDataPaths.Database,
+          Mode = SqliteOpenMode.ReadWriteCreate,
+          ForeignKeys = true
+      }.ToString();
 
   public static SqliteConnection Open()
   {

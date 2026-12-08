@@ -6,13 +6,10 @@ namespace BookDB.ViewModels.Components;
 
 public partial class PagerControlViewModel : ViewModelBase
 {
-  [ObservableProperty]
-  private long currentPage = 1;
+  [ObservableProperty] private long currentPage = 1;
 
-  [ObservableProperty]
-  private long totalPages = 10;
+  [ObservableProperty] private long totalPages = 10;
 
-  
 
   [RelayCommand]
   private void PreviousPage()
@@ -35,7 +32,7 @@ public partial class PagerControlViewModel : ViewModelBase
       CurrentPage = 1;
     else if (new_page > TotalPages)
       CurrentPage = TotalPages;
-    else 
+    else
       CurrentPage = new_page;
   }
 }

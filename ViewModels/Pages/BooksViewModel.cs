@@ -11,9 +11,9 @@ public partial class BooksViewModel : ViewModelBase
 
   public ObservableCollection<BookRecord> Books { get; set; } =
   [
-    new(1, "Harry Potter", "", "", "", 1998, 1999),
-    new(2, "Mockingjay", "", "", "", 1998, 1999),
-    new(3, "Lord of The Rings", "", "", "", 1998, 1999)
+      new(1, "Harry Potter", "", "", "", 1998, 1999),
+      new(2, "Mockingjay", "", "", "", 1998, 1999),
+      new(3, "Lord of The Rings", "", "", "", 1998, 1999)
   ];
 
   public BooksViewModel()

@@ -1,6 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Interactivity;
-using BookDB.Views.Windows.RegisteringWindows;
 
 namespace BookDB.Views.Pages;
 

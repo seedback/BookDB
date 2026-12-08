@@ -15,7 +15,7 @@ public static class RepositoryUtils
   }
 
   public static int? GetReaderIntOrNull(SqliteDataReader reader,
-                                           string column)
+                                        string column)
   {
     int index = reader.GetOrdinal(column);
     return reader.IsDBNull(index)
@@ -24,7 +24,7 @@ public static class RepositoryUtils
   }
 
   public static long? GetReaderLongOrNull(SqliteDataReader reader,
-                                             string column)
+                                          string column)
   {
     int index = reader.GetOrdinal(column);
     return reader.IsDBNull(index)

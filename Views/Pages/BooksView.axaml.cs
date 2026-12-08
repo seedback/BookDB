@@ -27,7 +27,7 @@ public partial class BooksView : PageViewBase
     if (TopLevel.GetTopLevel(this) is not Window owner)
       return;
 
-    var dialog = new RegisterNewBookWindow();
+    RegisterNewBookWindow dialog = new();
 
     await dialog.ShowDialog(owner);
   }

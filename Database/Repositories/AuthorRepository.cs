@@ -14,10 +14,10 @@ public static class AuthorRepository
     using SqliteCommand command = connection.CreateCommand();
 
     command.CommandText = """
-      SELECT *
-      FROM Authors
-      ORDER BY LastName, FirstName;
-      """;
+                          SELECT *
+                          FROM Authors
+                          ORDER BY LastName, FirstName;
+                          """;
 
     using SqliteDataReader reader = command.ExecuteReader();
 
@@ -27,10 +27,10 @@ public static class AuthorRepository
     {
       authors.Add(new Author
       {
-        Id = reader.GetInt64(reader.GetOrdinal("Id")),
-        FirstName = reader.GetString(reader.GetOrdinal("Title")),
-        LastName = GetReaderStringOrNull(reader, "OriginalTitle"),
-        ParentId = reader.GetInt64(reader.GetOrdinal("ParentId")),
+          Id = reader.GetInt64(reader.GetOrdinal("Id")),
+          FirstName = reader.GetString(reader.GetOrdinal("Title")),
+          LastName = GetReaderStringOrNull(reader, "OriginalTitle"),
+          ParentId = reader.GetInt64(reader.GetOrdinal("ParentId")),
       });
     }
 
@@ -43,28 +43,33 @@ public static class AuthorRepository
     using SqliteCommand command = connection.CreateCommand();
 
     command.CommandText = """
-      INSERT INTO Authors (
-        FirstName,
-        LastName,
-        ParentId,
-        DateRegistered,
-        DateUpdated
-      )
-      VALUES (
-        $firstName,
-        $lastName,
-        $parentId,
-        COALESCE($dateRegistered, CURRENT_DATE),
-        CURRENT_DATE
-      )
-      RETURNING Id;
-      """;
+                          INSERT INTO Authors (
+                            FirstName,
+                            LastName,
+                            ParentId,
+                            DateRegistered,
+                            DateUpdated
+                          )
+                          VALUES (
+                            $firstName,
+                            $lastName,
+                            $parentId,
+                            COALESCE($dateRegistered, CURRENT_DATE),
+                            CURRENT_DATE
+                          )
+                          RETURNING Id;
+                          """;
 
-    command.Parameters.AddWithValue("$firstName", (object?)author.FirstName ?? DBNull.Value);
-    command.Parameters.AddWithValue("$lastName", (object?)author.LastName ?? DBNull.Value);
-    command.Parameters.AddWithValue("$parentId", (object?)author.ParentId ?? DBNull.Value);
-    command.Parameters.AddWithValue("$dateRegistered", (object?)author.DateRegistered ?? DBNull.Value);
-    command.Parameters.AddWithValue("$dateUpdated", (object?)author.DateUpdated ?? DBNull.Value);
+    command.Parameters.AddWithValue("$firstName",
+        (object?)author.FirstName ?? DBNull.Value);
+    command.Parameters.AddWithValue("$lastName",
+        (object?)author.LastName ?? DBNull.Value);
+    command.Parameters.AddWithValue("$parentId",
+        (object?)author.ParentId ?? DBNull.Value);
+    command.Parameters.AddWithValue("$dateRegistered",
+        (object?)author.DateRegistered ?? DBNull.Value);
+    command.Parameters.AddWithValue("$dateUpdated",
+        (object?)author.DateUpdated ?? DBNull.Value);
 
     return Convert.ToInt64(command.ExecuteScalar());
   }
@@ -75,9 +80,9 @@ public static class AuthorRepository
     using SqliteCommand command = connection.CreateCommand();
 
     command.CommandText = """
-      DELETE FROM Authors
-      WHERE Id = $id;
-      """;
+                          DELETE FROM Authors
+                          WHERE Id = $id;
+                          """;
 
     command.Parameters.AddWithValue("$id", id);
 

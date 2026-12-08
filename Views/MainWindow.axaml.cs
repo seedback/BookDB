@@ -1,4 +1,3 @@
-using System.Xml.Serialization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using BookDB.ViewModels;

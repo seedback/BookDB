@@ -37,6 +37,7 @@ public static class AuthorsImporter
 
     ImporterUtils.InsertIdLessRecords(
         idLessAuthors, AuthorRepository.Insert,
-        author => $"Author with first name {author.FirstName} and last name {author.LastName}");
+        author =>
+            $"Author with first name {author.FirstName} and last name {author.LastName}");
   }
 }

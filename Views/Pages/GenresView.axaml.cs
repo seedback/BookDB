@@ -20,7 +20,7 @@ public partial class GenresView : PageViewBase
     if (TopLevel.GetTopLevel(this) is not Window owner)
       return;
 
-    var dialog = new RegisterNewGenreWindow();
+    RegisterNewGenreWindow dialog = new();
 
     await dialog.ShowDialog(owner);
   }

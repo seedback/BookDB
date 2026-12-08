@@ -10,11 +10,11 @@ public partial class GenresViewModel : ViewModelBase
   public PagerControlViewModel Pager { get; } = new() { TotalPages = 1 };
 
   public ObservableCollection<GenreRecord> Genres { get; set; } =
-[
-  new(1, "Fantasy", ""),
-    new(2, "Sci-fi", ""),
-    new(3, "Crime", "")
-];
+  [
+      new(1, "Fantasy", ""),
+      new(2, "Sci-fi", ""),
+      new(3, "Crime", "")
+  ];
 
   public GenresViewModel()
   {

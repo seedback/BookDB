@@ -13,8 +13,8 @@ public static partial class DatabaseInitializer
   private const string MigrationPrefix = "Database.Migrations.";
 
   private sealed record Migration(
-    int Version,
-    string ResourceName
+      int Version,
+      string ResourceName
   );
 
   public static void Initialize()
@@ -25,7 +25,7 @@ public static partial class DatabaseInitializer
     using SqliteTransaction transaction = connection.BeginTransaction();
 
     int currentVersion = GetDatabaseVersion(
-      connection, transaction
+        connection, transaction
     );
 
     int latestVersion = migrations[^1].Version;
@@ -33,7 +33,7 @@ public static partial class DatabaseInitializer
     if (currentVersion > latestVersion)
     {
       throw new InvalidOperationException(
-        "The database belongs to a newer application version."
+          "The database belongs to a newer application version."
       );
     }
 
@@ -52,37 +52,40 @@ public static partial class DatabaseInitializer
   {
     Assembly assembly = typeof(DatabaseInitializer).Assembly;
 
-    Migration[] migrations = [.. assembly
-      .GetManifestResourceNames()
-      .Where(name =>
-        name.StartsWith(MigrationPrefix, StringComparison.Ordinal)
-        && name.EndsWith(".sql", StringComparison.Ordinal)
-      )
-      .Select(name =>
-      {
-        string filename = name[MigrationPrefix.Length..];
-        Match match = MigrationFilenameRegex().Match(filename);
+    Migration[] migrations =
+    [
+        .. assembly
+            .GetManifestResourceNames()
+            .Where(name =>
+                name.StartsWith(MigrationPrefix, StringComparison.Ordinal)
+                && name.EndsWith(".sql", StringComparison.Ordinal)
+            )
+            .Select(name =>
+            {
+              string filename = name[MigrationPrefix.Length..];
+              Match match = MigrationFilenameRegex().Match(filename);
 
-        if (!match.Success)
-        {
-          throw new InvalidOperationException(
-            $"Invalid migration filename: {filename}"
-          );
-        }
+              if (!match.Success)
+              {
+                throw new InvalidOperationException(
+                    $"Invalid migration filename: {filename}"
+                );
+              }
 
-        int version = int.Parse(
-          match.Groups[1].Value,
-          CultureInfo.InvariantCulture
-        );
+              int version = int.Parse(
+                  match.Groups[1].Value,
+                  CultureInfo.InvariantCulture
+              );
 
-        return new Migration(version, name);
-      })
-      .OrderBy(migration => migration.Version)];
+              return new Migration(version, name);
+            })
+            .OrderBy(migration => migration.Version)
+    ];
 
     if (migrations.Length == 0)
     {
       throw new InvalidOperationException(
-        "No database migrations were found."
+          "No database migrations were found."
       );
     }
 
@@ -91,7 +94,7 @@ public static partial class DatabaseInitializer
       if (migrations[i].Version != i + 1)
       {
         throw new InvalidOperationException(
-          $"Missing or duplicate migration version: {i + 1}"
+            $"Missing or duplicate migration version: {i + 1}"
         );
       }
     }
@@ -100,8 +103,8 @@ public static partial class DatabaseInitializer
   }
 
   private static int GetDatabaseVersion(
-    SqliteConnection connection,
-    SqliteTransaction transaction)
+      SqliteConnection connection,
+      SqliteTransaction transaction)
   {
     using SqliteCommand command = connection.CreateCommand();
 
@@ -112,16 +115,16 @@ public static partial class DatabaseInitializer
   }
 
   private static void ApplyMigration(
-    SqliteConnection connection,
-    SqliteTransaction transaction,
-    Migration migration)
+      SqliteConnection connection,
+      SqliteTransaction transaction,
+      Migration migration)
   {
     Assembly assembly = typeof(DatabaseInitializer).Assembly;
 
     using Stream stream = assembly.GetManifestResourceStream(
-      migration.ResourceName
+        migration.ResourceName
     ) ?? throw new InvalidOperationException(
-      $"Migration not found: {migration.ResourceName}"
+        $"Migration not found: {migration.ResourceName}"
     );
 
     using StreamReader reader = new(stream);
@@ -132,7 +135,7 @@ public static partial class DatabaseInitializer
     command.ExecuteNonQuery();
 
     command.CommandText =
-      $"PRAGMA user_version = {migration.Version};";
+        $"PRAGMA user_version = {migration.Version};";
 
     command.ExecuteNonQuery();
   }

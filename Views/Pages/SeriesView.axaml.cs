@@ -20,7 +20,7 @@ public partial class SeriesView : PageViewBase
     if (TopLevel.GetTopLevel(this) is not Window owner)
       return;
 
-    var dialog = new RegisterNewSeriesWindow();
+    RegisterNewSeriesWindow dialog = new RegisterNewSeriesWindow();
 
     await dialog.ShowDialog(owner);
   }
