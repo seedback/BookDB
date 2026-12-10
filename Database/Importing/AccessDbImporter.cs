@@ -23,5 +23,9 @@ public static class AccessDbImporter
     authorIdMap = AuthorsImporter.ImportAuthorsTable(authorsFilePath);
     Debug.Print("Finished importing author table");
 
+    Debug.Print("Importing book to author table");
+    BooksAuthorsImporter.ImportBooksAuthorsTable(booksAuthorsFilePath,
+        bookIdMap, authorIdMap);
+    Debug.Print("Finished importing book to author table");
   }
 }
