@@ -1,6 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using BookDB.Database.Repositories;
 
 namespace BookDB.Database.Importing;
 
@@ -9,10 +9,10 @@ public static class AccessDbImporter
   public static void ImportDb(
       string? booksFilePath,
       string? authorsFilePath,
-      string? bookAuthorsFilePath)
+      string? booksAuthorsFilePath)
   {
-    Dictionary<long, long> bookIdMap = [];
-    Dictionary<long, long> authorIdMap = [];
+    Dictionary<XmlId, BookId> bookIdMap;
+    Dictionary<XmlId, AuthorId> authorIdMap;
 
     Debug.Print("Importing book table");
     bookIdMap = BooksImporter.ImportBooksTable(booksFilePath);
@@ -23,7 +23,5 @@ public static class AccessDbImporter
     authorIdMap = AuthorsImporter.ImportAuthorsTable(authorsFilePath);
     Debug.Print("Finished importing author table");
 
-    foreach (KeyValuePair<long, long> entry in bookIdMap)
-      Console.WriteLine($"{entry.Key} -> {entry.Value}");
   }
 }

@@ -14,14 +14,14 @@ public partial class AdvancedViewModel : ViewModelBase
   private string? authorsFilePath;
 
   [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(ImportCommand))]
-  private string? bookAuthorsFilePath;
+  private string? booksAuthorsFilePath;
 
   private bool CanImport()
   {
     return
         !(string.IsNullOrWhiteSpace(BooksFilePath) &&
           string.IsNullOrWhiteSpace(AuthorsFilePath) &&
-          string.IsNullOrWhiteSpace(BookAuthorsFilePath));
+          string.IsNullOrWhiteSpace(BooksAuthorsFilePath));
   }
 
   [RelayCommand(CanExecute = nameof(CanImport))]
@@ -29,10 +29,10 @@ public partial class AdvancedViewModel : ViewModelBase
   {
     Debug.Print("Books filepath: {0}", BooksFilePath);
     Debug.Print("Authors filepath: {0}", AuthorsFilePath);
-    Debug.Print("BookAuthors filepath: {0}", BookAuthorsFilePath);
+    Debug.Print("BookAuthors filepath: {0}", BooksAuthorsFilePath);
 
     AccessDbImporter.ImportDb(BooksFilePath,
         AuthorsFilePath,
-        BookAuthorsFilePath);
+        BooksAuthorsFilePath);
   }
 }

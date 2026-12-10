@@ -26,7 +26,7 @@ CREATE TABLE Authors (
     ON DELETE SET NULL
 );
 
-CREATE TABLE BookAuthors (
+CREATE TABLE BooksAuthors (
   BookId INTEGER NOT NULL,
   AuthorId INTEGER NOT NULL,
   AuthorOrder INTEGER NOT NULL DEFAULT 0,
@@ -47,5 +47,5 @@ CREATE TABLE BookAuthors (
 CREATE INDEX IX_Authors_ParentId
   ON Authors(ParentId);
 
-CREATE INDEX IX_BookAuthors_AuthorId
-  ON BookAuthors(AuthorId);
+CREATE INDEX IX_BooksAuthors_AuthorId
+  ON BooksAuthors(AuthorId);

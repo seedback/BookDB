@@ -1,10 +1,8 @@
 namespace BookDB.Models;
 
-public class Author : RecordBase
+public class Author : RecordBaseWithId
 {
   public string? FirstName { get; set; }
   public string? LastName { get; set; }
   public long? ParentId { get; set; }
-  public string? DateRegistered { get; set; }
-  public string? DateUpdated { get; set; }
 }

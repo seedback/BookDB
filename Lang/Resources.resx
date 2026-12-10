@@ -138,7 +138,7 @@
   <data name="AdvancedView_SelectAuthorsExport" xml:space="preserve">
     <value>Select "Authors" export</value>
   </data>
-  <data name="AdvancedView_SelectBookAuthorsExport" xml:space="preserve">
+  <data name="AdvancedView_SelectBooksAuthorsExport" xml:space="preserve">
     <value>Select "BookToAuthors" export</value>
   </data>
   <data name="AdvancedView_ImportTables" xml:space="preserve">

@@ -7,13 +7,13 @@ namespace BookDB.Database.Importing;
 
 public static class AuthorsImporter
 {
-  public static Dictionary<long, long> ImportAuthorsTable(string? filePath)
+  public static Dictionary<XmlId, AuthorId> ImportAuthorsTable(string? filePath)
   {
-    List<XElement> authorTable = AccessXmlReader.ReadTable(filePath, "Author");
+    List<XElement> authorsTable = AccessXmlReader.ReadTable(filePath, "Author");
     List<Author> idLessAuthors = [];
-    Dictionary<long, long> idMap = [];
+    Dictionary<XmlId, AuthorId> idMap = [];
 
-    foreach (XElement authorElement in authorTable)
+    foreach (XElement authorElement in authorsTable)
     {
       Author author = new();
       string id = authorElement.Element("id")?.Value ?? "-1";
@@ -23,7 +23,7 @@ public static class AuthorsImporter
       string? dateRegistered = authorElement.Element("date_registered")?.Value;
 
       if (!ImporterUtils.HasAnyValue(
-          [firstName, lastName], "first and last name", "author", id))
+              [firstName, lastName], "first and last name", "author", id))
         continue;
 
       author.Id = long.Parse(id);

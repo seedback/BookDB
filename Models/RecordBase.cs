@@ -2,5 +2,6 @@ namespace BookDB.Models;
 
 public class RecordBase
 {
-  public long? Id { get; set; }
+  public string? DateRegistered { get; set; }
+  public string? DateUpdated { get; set; }
 }

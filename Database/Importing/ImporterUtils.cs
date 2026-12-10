@@ -52,28 +52,29 @@ public static partial class ImporterUtils
     return false;
   }
 
-  public static void InsertRecord<T>(
+  public static void InsertRecord<T, TId>(
       T record,
       List<T> idlessRecords,
-      Dictionary<long, long> idMap,
-      Func<T, long> insertCallback)
-      where T : RecordBase
+      Dictionary<XmlId, TId> idMap,
+      Func<T, TId> insertCallback)
+      where T : RecordBaseWithId
   {
-    long id = record.Id ??
-              throw new InvalidOperationException("Record is missing ID.");
-    if (id == -1)
+    Debug.Assert(record.Id != null, nameof(record.Id) + " != null");
+    XmlId xmlId = new((long)record.Id);
+    //           throw new InvalidOperationException("Record is missing ID.");
+    if (xmlId.Value == -1)
     {
       idlessRecords.Add(record);
       return;
     }
 
-    long newId = insertCallback(record);
-    idMap.Add(id, newId);
+    TId newId = insertCallback(record);
+    idMap.Add(xmlId, newId);
   }
 
-  public static void InsertIdLessRecords<T>(
+  public static void InsertIdLessRecords<T, TId>(
       List<T> idlessRecords,
-      Func<T, long> insertCallback,
+      Func<T, TId> insertCallback,
       Func<T, string> describeRecord)
       where T : RecordBase
   {

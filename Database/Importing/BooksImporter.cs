@@ -5,15 +5,17 @@ using BookDB.Models;
 
 namespace BookDB.Database.Importing;
 
+public readonly record struct XmlId(long Value);
+
 public static class BooksImporter
 {
-  public static Dictionary<long, long> ImportBooksTable(string? filePath)
+  public static Dictionary<XmlId, BookId> ImportBooksTable(string? filePath)
   {
-    List<XElement> bookTable = AccessXmlReader.ReadTable(filePath, "Book");
+    List<XElement> booksTable = AccessXmlReader.ReadTable(filePath, "Book");
     List<Book> idLessBooks = [];
-    Dictionary<long, long> idMap = [];
+    Dictionary<XmlId, BookId> idMap = [];
 
-    foreach (XElement bookElement in bookTable)
+    foreach (XElement bookElement in booksTable)
     {
       Book book = new();
 
@@ -28,7 +30,8 @@ public static class BooksImporter
 
       if (!ImporterUtils.HasAnyValue([title], "title", "book", id)) continue;
 
-      book.Id = long.Parse(id);
+      XmlId originalId = new(long.Parse(id));
+      book.Id = originalId.Value;
       book.Title = title;
       book.OriginalTitle = originalTitle;
       book.YearWritten = ImporterUtils.GetYearOrNullFromString(yearWritten);

@@ -36,10 +36,10 @@
       <TextBlock Text="Book authors" />
 
       <components:FilePickerControl
-        PickerTitle="{Binding Locale[AdvancedView_SelectBookAuthorsExport]}"
+        PickerTitle="{Binding Locale[AdvancedView_SelectBooksAuthorsExport]}"
         FileType="XML files"
         FileExtension=".xml"
-        FilePath="{Binding BookAuthorsFilePath}" />
+        FilePath="{Binding BooksAuthorsFilePath}" />
 
       <Button
         Content="{Binding Locale[AdvancedView_ImportTables]}"

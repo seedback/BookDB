@@ -6,12 +6,10 @@ using static BookDB.Database.Repositories.RepositoryUtils;
 
 namespace BookDB.Database.Repositories;
 
-public class BookRepository
-{
-  private BookRepository()
-  {
-  }
+public readonly record struct BookId(long Value);
 
+public static class BookRepository
+{
   public static List<Book> GetAll()
   {
     using SqliteConnection connection = DatabaseConnection.Open();
@@ -45,7 +43,7 @@ public class BookRepository
     return books;
   }
 
-  public static long Insert(Book book)
+  public static BookId Insert(Book book)
   {
     using SqliteConnection connection = DatabaseConnection.Open();
     using SqliteCommand command = connection.CreateCommand();
@@ -87,13 +85,11 @@ public class BookRepository
         (object?)book.Isbn ?? DBNull.Value);
     command.Parameters.AddWithValue("$dateRegistered",
         (object?)book.DateRegistered ?? DBNull.Value);
-    command.Parameters.AddWithValue("$dateUpdated",
-        (object?)book.DateUpdated ?? DBNull.Value);
 
-    return Convert.ToInt64(command.ExecuteScalar());
+    return new BookId(Convert.ToInt64(command.ExecuteScalar()));
   }
 
-  public static void Delete(long id)
+  public static void Delete(BookId id)
   {
     using SqliteConnection connection = DatabaseConnection.Open();
     using SqliteCommand command = connection.CreateCommand();
@@ -103,7 +99,7 @@ public class BookRepository
                           WHERE Id = $id;
                           """;
 
-    command.Parameters.AddWithValue("$id", id);
+    command.Parameters.AddWithValue("$id", id.Value);
 
     command.ExecuteNonQuery();
   }

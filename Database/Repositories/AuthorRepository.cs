@@ -6,6 +6,8 @@ using static BookDB.Database.Repositories.RepositoryUtils;
 
 namespace BookDB.Database.Repositories;
 
+public readonly record struct AuthorId(long Value);
+
 public static class AuthorRepository
 {
   public static List<Author> GetAll()
@@ -31,13 +33,15 @@ public static class AuthorRepository
           FirstName = reader.GetString(reader.GetOrdinal("Title")),
           LastName = GetReaderStringOrNull(reader, "OriginalTitle"),
           ParentId = reader.GetInt64(reader.GetOrdinal("ParentId")),
+          DateRegistered = GetReaderStringOrNull(reader, "DateRegistered"),
+          DateUpdated = GetReaderStringOrNull(reader, "DateUpdated"),
       });
     }
 
     return authors;
   }
 
-  public static long Insert(Author author)
+  public static AuthorId Insert(Author author)
   {
     using SqliteConnection connection = DatabaseConnection.Open();
     using SqliteCommand command = connection.CreateCommand();
@@ -68,10 +72,8 @@ public static class AuthorRepository
         (object?)author.ParentId ?? DBNull.Value);
     command.Parameters.AddWithValue("$dateRegistered",
         (object?)author.DateRegistered ?? DBNull.Value);
-    command.Parameters.AddWithValue("$dateUpdated",
-        (object?)author.DateUpdated ?? DBNull.Value);
 
-    return Convert.ToInt64(command.ExecuteScalar());
+    return new AuthorId(Convert.ToInt64(command.ExecuteScalar()));
   }
 
   public static void Delete(long id)
