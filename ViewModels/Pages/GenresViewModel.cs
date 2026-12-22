@@ -5,7 +5,7 @@ using BookDB.ViewModels.Components;
 
 namespace BookDB.ViewModels.Pages;
 
-public partial class GenresViewModel : ViewModelBase
+public class GenresViewModel : ViewModelBase
 {
   public PagerControlViewModel Pager { get; } = new() { TotalPages = 1 };
 

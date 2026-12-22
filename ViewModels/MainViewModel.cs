@@ -1,19 +1,12 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using BookDB.Services;
 using BookDB.ViewModels.Pages;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace BookDB.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-  private object? _currentContent;
-
-  public object? CurrentContent
-  {
-    get => _currentContent;
-    set => SetProperty(ref _currentContent, value);
-  }
+  [ObservableProperty] public partial object? CurrentContent { get; set; }
 
   [RelayCommand]
   public void ShowBooks()

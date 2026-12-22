@@ -1,7 +1,5 @@
-using BookDB.ViewModels;
+namespace BookDB.ViewModels.Windows.RegisteringWindow;
 
-namespace BookDB.ViewModels.Windows.RegisteringWindows;
-
-public partial class RegisterNewBookWindowViewModel : ViewModelBase
+public class RegisterNewBookWindowViewModel : ViewModelBase
 {
 }

@@ -1,0 +1,60 @@
+#!/bin/sh
+
+set -eu
+
+snapshot_dir=$(mktemp -d "${TMPDIR:-/tmp}/bookdb-pre-push.XXXXXXXX")
+trap 'find "$snapshot_dir" -depth -delete' EXIT
+
+index=0
+while read -r local_ref local_oid remote_ref remote_oid; do
+  case "$local_oid" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+
+  object_type=$(git cat-file -t "$local_oid^{}")
+  if [ "$object_type" != commit ]; then
+    continue
+  fi
+
+  index=$((index + 1))
+  project_dir="$snapshot_dir/$index"
+  mkdir "$project_dir"
+  git archive --format=tar --output="$snapshot_dir/project.tar" "$local_oid"
+  tar -xf "$snapshot_dir/project.tar" -C "$project_dir"
+  printf '\n[*.cs]\ndotnet_diagnostic.IDE0005.severity = warning\n' \
+    >> "$project_dir/.editorconfig"
+
+  printf 'Checking unused imports in %s (%s)...\n' "$local_ref" "$local_oid"
+  if dotnet format style "$project_dir/BookDB.csproj" \
+    --verify-no-changes --diagnostics IDE0005 --verbosity minimal \
+    > "$snapshot_dir/output" 2>&1; then
+    status=0
+  else
+    status=$?
+  fi
+
+  awk -v root="$project_dir/" '
+    index($0, root) == 1 && match($0, /\([0-9]+,[0-9]+\): warning IDE0005:/) {
+      file = substr($0, 1, RSTART - 1)
+      line_number = substr($0, RSTART + 1, RLENGTH)
+      sub(/,.*/, "", line_number)
+      count = 0
+      while ((getline source < file) > 0) {
+        if (++count == line_number) break
+      }
+      close(file)
+      if (count == line_number) {
+        sub(/^[[:space:]]*/, "", source)
+        printf "%s:%s: %s\n", substr(file, length(root) + 1), line_number, source
+        next
+      }
+    }
+    { print }
+  ' "$snapshot_dir/output" >&2
+
+  if [ "$status" -ne 0 ]; then
+    printf '%s\n' "Push blocked: unused-import check failed for $local_ref." >&2
+    exit 1
+  fi
+done

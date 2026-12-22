@@ -1,5 +1,5 @@
 using Avalonia.Controls;
-using BookDB.ViewModels.Windows.RegisteringWindows;
+using BookDB.ViewModels.Windows.RegisteringWindow;
 
 namespace BookDB.Views.Windows.RegisteringWindows;
 

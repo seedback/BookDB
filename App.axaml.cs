@@ -1,6 +1,5 @@
 using System.Globalization;
 using Avalonia;
-using BookDB.Lang;
 using BookDB.ViewModels;
 using BookDB.Views;
 using Avalonia.Controls.ApplicationLifetimes;

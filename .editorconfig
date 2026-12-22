@@ -2,6 +2,13 @@ root = true
 
 [*.cs]
 
+# Flag unused using directives.
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Require namespaces to match the project folder structure.
+dotnet_style_namespace_match_folder = true
+dotnet_diagnostic.IDE0130.severity = warning
+
 # General indentation
 indent_style = space
 indent_size = 2
