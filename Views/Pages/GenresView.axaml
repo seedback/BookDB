@@ -28,7 +28,7 @@
           <TableViewColumn Header="{Binding Locale[GenresPage_TableColumn_ID]}"
                            Width="30"
                            CanUserResize="False"
-                           Binding="{Binding RecordId}"/>
+                           Binding="{Binding Id}"/>
           <TableViewColumn Header="{Binding Locale[GenresPage_TableColumn_Name]}"
                            Width="Auto"
                            Binding="{Binding Name}" />

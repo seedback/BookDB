@@ -43,11 +43,11 @@ public static class BooksImporter
           ImporterUtils.GetDateOrNullFromString(dateRegistered);
 
       ImporterUtils.InsertRecord(book, idLessBooks, idMap,
-          BookRepository.Insert);
+          BooksRepository.Insert);
     }
 
     ImporterUtils.InsertIdLessRecords(
-        idLessBooks, BookRepository.Insert,
+        idLessBooks, BooksRepository.Insert,
         book => $"Book with title {book.Title}");
 
     return idMap;

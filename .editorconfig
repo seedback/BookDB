@@ -24,3 +24,14 @@ csharp_style_var_elsewhere = false
 # Style warning on use of var
 dotnet_diagnostic.IDE0008.severity = warning
 dotnet_diagnostic.IDE0007.severity = none
+
+# IDE0028: Simplify collection initialization
+dotnet_diagnostic.IDE0028.severity = none
+
+
+# IDE0028: Simplify collection initialization
+dotnet_style_collection_initializer = true
+
+
+# IDE0028: Simplify collection initialization
+dotnet_style_collection_initializer = false

@@ -19,10 +19,13 @@ public static class TableColumnLayoutService
       "Data",
       "column-layout.json");
 
+  private static readonly JsonSerializerOptions SerializerOptions =
+      new() { WriteIndented = true };
+
   public static Dictionary<string, double> LoadColumnWidths(string tableKey)
   {
-    var all = LoadAll();
-    return all.TryGetValue(tableKey, out var widths)
+    Dictionary<string, Dictionary<string, double>> all = LoadAll();
+    return all.TryGetValue(tableKey, out Dictionary<string, double>? widths)
         ? widths
         : new Dictionary<string, double>();
   }
@@ -31,17 +34,16 @@ public static class TableColumnLayoutService
                                       IReadOnlyDictionary<string, double>
                                           widths)
   {
-    var all = LoadAll();
+    Dictionary<string, Dictionary<string, double>> all = LoadAll();
     all[tableKey] = new Dictionary<string, double>(widths);
 
     try
     {
-      var directory = Path.GetDirectoryName(FilePath);
+      string? directory = Path.GetDirectoryName(FilePath);
       if (!string.IsNullOrEmpty(directory))
         Directory.CreateDirectory(directory);
 
-      var json = JsonSerializer.Serialize(all,
-          new JsonSerializerOptions { WriteIndented = true });
+      string json = JsonSerializer.Serialize(all, SerializerOptions);
       File.WriteAllText(FilePath, json);
     }
     catch (IOException)

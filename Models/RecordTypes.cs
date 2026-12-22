@@ -1,16 +1,37 @@
+using System;
+
 namespace BookDB.Models;
 
-public record BookRecord(
-    long RecordId,
-    string Title,
+public record struct BookRecord(
+    long? Id,
+    string? Title,
     string? Authors,
     string? LanguageOriginal,
     string? LanguagePrinted,
     int? YearWritten,
-    int? YearPrinted);
+    int? YearPrinted)
+{
+  public BookRecord() : this(null, null, null, null, null, null, null)
+  {
+  }
 
-public record AuthorRecord(long RecordId, string? Name, string? ParentName);
+  public static explicit operator BookRecord(Book book)
+  {
+    ArgumentNullException.ThrowIfNull(book);
 
-public record SeriesRecord(long RecordId, string Title, string? ParentTitle);
+    return new BookRecord(
+        book.Id,
+        book.Title,
+        null,
+        null,
+        null,
+        book.YearWritten,
+        book.YearPrinted);
+  }
+}
 
-public record GenreRecord(long RecordId, string Name, string? ParentName);
+public record AuthorRecord(long Id, string? Name, string? ParentName);
+
+public record SeriesRecord(long Id, string Title, string? ParentTitle);
+
+public record GenreRecord(long Id, string Name, string? ParentName);

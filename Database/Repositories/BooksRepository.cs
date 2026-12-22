@@ -8,7 +8,7 @@ namespace BookDB.Database.Repositories;
 
 public readonly record struct BookId(long Value);
 
-public static class BookRepository
+public static class BooksRepository
 {
   public static List<Book> GetAll()
   {
@@ -27,20 +27,70 @@ public static class BookRepository
 
     while (reader.Read())
     {
-      books.Add(new Book
-      {
-          Id = reader.GetInt64(reader.GetOrdinal("Id")),
-          Title = reader.GetString(reader.GetOrdinal("Title")),
-          OriginalTitle = GetReaderStringOrNull(reader, "OriginalTitle"),
-          YearWritten = GetReaderIntOrNull(reader, "YearWritten"),
-          YearPrinted = GetReaderIntOrNull(reader, "YearPrinted"),
-          Isbn = GetReaderStringOrNull(reader, "ISBN"),
-          DateRegistered = GetReaderStringOrNull(reader, "DateRegistered"),
-          DateUpdated = GetReaderStringOrNull(reader, "DateUpdated"),
-      });
+      books.Add(ReadBook(reader));
     }
 
     return books;
+  }
+
+  public static long GetCount()
+  {
+    using SqliteConnection connection = DatabaseConnection.Open();
+    using SqliteCommand command = connection.CreateCommand();
+
+    command.CommandText = """
+                          SELECT COUNT(*)
+                          FROM Books;
+                          """;
+
+    return Convert.ToInt64(command.ExecuteScalar());
+  }
+
+  public static List<BookRecord> GetPage(int offset, int count)
+  {
+    ArgumentOutOfRangeException.ThrowIfNegative(offset);
+    ArgumentOutOfRangeException.ThrowIfNegative(count);
+
+    using SqliteConnection connection = DatabaseConnection.Open();
+    using SqliteCommand command = connection.CreateCommand();
+
+    command.CommandText = """
+                          SELECT *
+                          FROM Books
+                          ORDER BY Id
+                          LIMIT $count
+                          OFFSET $offset;
+                          """;
+
+    command.Parameters.AddWithValue("$count", count);
+    command.Parameters.AddWithValue("$offset", offset);
+
+    using SqliteDataReader reader = command.ExecuteReader();
+
+    List<BookRecord> bookRecordss = [];
+
+    while (reader.Read())
+    {
+      Book book = ReadBook(reader);
+      bookRecordss.Add((BookRecord)book);
+    }
+
+    return bookRecordss;
+  }
+
+  private static Book ReadBook(SqliteDataReader reader)
+  {
+    return new Book
+    {
+        Id = reader.GetInt64(reader.GetOrdinal("Id")),
+        Title = reader.GetString(reader.GetOrdinal("Title")),
+        OriginalTitle = GetReaderStringOrNull(reader, "OriginalTitle"),
+        YearWritten = GetReaderIntOrNull(reader, "YearWritten"),
+        YearPrinted = GetReaderIntOrNull(reader, "YearPrinted"),
+        Isbn = GetReaderStringOrNull(reader, "ISBN"),
+        DateRegistered = GetReaderStringOrNull(reader, "DateRegistered"),
+        DateUpdated = GetReaderStringOrNull(reader, "DateUpdated"),
+    };
   }
 
   public static BookId Insert(Book book)
