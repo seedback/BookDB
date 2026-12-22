@@ -1,0 +1,44 @@
+#!/bin/sh
+
+set -eu
+
+snapshot_dir=$(mktemp -d "${TMPDIR:-/tmp}/bookdb-pre-commit.XXXXXXXX")
+trap 'find "$snapshot_dir" -depth -delete' EXIT
+
+project_dir="$snapshot_dir/project"
+mkdir "$project_dir"
+git checkout-index --all --prefix="$project_dir/"
+printf '\n[*.cs]\ndotnet_style_namespace_match_folder = true\ndotnet_diagnostic.IDE0130.severity = warning\n' \
+  >> "$project_dir/.editorconfig"
+
+cat > "$snapshot_dir/namespace-check.targets" <<'EOF'
+<Project>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="RootNamespace" />
+    <CompilerVisibleProperty Include="ProjectDir" />
+  </ItemGroup>
+</Project>
+EOF
+
+printf '%s\n' 'Checking namespaces in the staged project...'
+if dotnet build "$project_dir/BookDB.csproj" \
+  -p:EnforceCodeStyleInBuild=true \
+  "-p:CustomAfterMicrosoftCommonTargets=$snapshot_dir/namespace-check.targets" \
+  -warnaserror:IDE0130 --verbosity quiet > "$snapshot_dir/output" 2>&1; then
+  exit 0
+fi
+
+if grep -q 'error IDE0130:' "$snapshot_dir/output" &&
+  ! grep 'error ' "$snapshot_dir/output" | grep -qv 'error IDE0130:'; then
+  awk -v root="$project_dir/" '
+    /error IDE0130:/ {
+      if (index($0, root) == 1) $0 = substr($0, length(root) + 1)
+      sub(/ \[[^]]+\]$/, "")
+      if (!seen[$0]++) print
+    }
+  ' "$snapshot_dir/output" >&2
+else
+  cat "$snapshot_dir/output" >&2
+fi
+printf '%s\n' 'Commit blocked: namespace check failed or could not run.' >&2
+exit 1
